@@ -1,0 +1,37 @@
+name: Actualizar gráfico de contribuciones
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # todos los días a las 06:00 UTC (01:00 en Lima)
+  workflow_dispatch: {}   # permite ejecutarlo a mano desde la pestaña Actions
+  push:
+    branches: [main]
+    paths:
+      - scripts/contributions.py
+      - .github/workflows/contributions.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generar SVG
+        env:
+          GH_USERNAME: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/contributions.py
+
+      - name: Subir cambios si los hay
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/contributions.svg
+          git diff --cached --quiet || { git commit -m "chore: actualizar gráfico de contribuciones"; git push; }
