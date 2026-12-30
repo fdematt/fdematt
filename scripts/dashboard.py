@@ -115,11 +115,7 @@ def model_card(u):
     curva = f"M{gx} {gy + gh} C {gx + 12} {gy + 70}, {gx + 70} {gy + 18}, {gx + gw} {gy}"
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
          f'aria-label="{escape(NOMBRE)} · {escape(CARGO)} · {total} contribuciones en 12 meses">',
-         estilo("""  .roc { stroke-dasharray: 520; stroke-dashoffset: 520; animation: draw 1.6s .5s cubic-bezier(.3,.6,.3,1) forwards; }
-  .area { animation: fade 1s 1.3s ease-out both; }
-  .pt { animation: fade .4s 2s ease-out both; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }""")]
+         estilo()]
     o.append(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="14" fill="{SURFACE}" stroke="{BORDER}"/>')
     o.append(f'<text class="m f" x="48" y="62" fill="{INK_2}" font-size="12" letter-spacing="2.5">MODEL CARD · v{date.today().year}</text>')
     o.append(f'<text class="t f d1" x="46" y="108" fill="{INK}" font-size="40" font-weight="700">{escape(NOMBRE)}</text>')
@@ -139,8 +135,33 @@ def model_card(u):
     o.append(f'<line x1="{gx}" y1="{gy + gh}" x2="{gx + gw}" y2="{gy + gh}" stroke="{BORDER}"/>'
              f'<line x1="{gx}" y1="{gy}" x2="{gx}" y2="{gy + gh}" stroke="{BORDER}"/>'
              f'<line x1="{gx}" y1="{gy + gh}" x2="{gx + gw}" y2="{gy}" stroke="#484f58" stroke-dasharray="4 5"/>')
-    o.append(f'<path class="area" d="{curva} L{gx + gw} {gy + gh} Z" fill="{ACCENT}" fill-opacity=".13"/>')
-    o.append(f'<path class="roc" d="{curva}" fill="none" stroke="{ACCENT}" stroke-width="3" stroke-linecap="round"/>')
+    # Animación en bucle (SMIL, funciona dentro de <img>): la curva se traza, el área se rellena
+    # detrás de la punta, queda visible un momento, se desvanece y vuelve a empezar.
+    ciclo, kt = "7s", "0;0.04;0.42;0.86;1"
+    # el área sigue a la punta: ancho = x del punto que está a esa fracción de la longitud de la curva
+    P = [(gx, gy + gh), (gx + 12, gy + 70), (gx + 70, gy + 18), (gx + gw, gy)]
+    bz = lambda t: [sum(c * p[i] for c, p in zip(((1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t * t, t ** 3), P)) for i in (0, 1)]
+    pts = [bz(k / 400) for k in range(401)]
+    acum = [0.0]
+    for a_, b_ in zip(pts, pts[1:]):
+        acum.append(acum[-1] + ((b_[0] - a_[0]) ** 2 + (b_[1] - a_[1]) ** 2) ** .5)
+    n = 24
+    xs = [pts[next(i for i, L in enumerate(acum) if L >= acum[-1] * k / n)][0] - gx for k in range(n + 1)]
+    anchos = ";".join(["0"] + [f"{x:.1f}" for x in xs] + [f"{gw}", f"{gw}"])
+    tiempos = ";".join(["0"] + [f"{.04 + .38 * k / n:.4f}" for k in range(n + 1)] + [".86", "1"])
+    vis = f'<animate attributeName="opacity" values="0;1;1;1;0" keyTimes="{kt}" dur="{ciclo}" repeatCount="indefinite"/>'
+    o.append(f'<defs><clipPath id="rc"><rect x="{gx}" y="{gy - 10}" width="0" height="{gh + 12}">'
+             f'<animate attributeName="width" values="{anchos}" keyTimes="{tiempos}" dur="{ciclo}" repeatCount="indefinite"/>'
+             f'</rect></clipPath><path id="rocp" d="{curva}"/></defs>')
+    o.append(f'<g>{vis}')
+    o.append(f'<path d="{curva} L{gx + gw} {gy + gh} Z" fill="{ACCENT}" fill-opacity=".14" clip-path="url(#rc)"/>')
+    o.append(f'<path d="{curva}" fill="none" stroke="{ACCENT}" stroke-width="3" stroke-linecap="round" '
+             f'pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">'
+             f'<animate attributeName="stroke-dashoffset" values="1;1;0;0;0" keyTimes="{kt}" dur="{ciclo}" repeatCount="indefinite"/></path>')
+    o.append(f'<g><circle r="9" fill="{ACCENT}" fill-opacity=".25"/><circle r="4.5" fill="#cfe3ff"/>'
+             f'<animateMotion dur="{ciclo}" repeatCount="indefinite" keyPoints="0;0;1;1;1" keyTimes="{kt}" calcMode="linear">'
+             f'<mpath href="#rocp"/></animateMotion></g>')
+    o.append('</g>')
     o.append(f'<text class="m" x="{gx + gw}" y="{gy + gh + 22}" fill="{INK_2}" font-size="10" text-anchor="end">FPR →</text>'
              f'<text class="m" x="{gx - 8}" y="{gy + 8}" fill="{INK_2}" font-size="10" text-anchor="end">TPR</text>')
     o.append("</svg>")
