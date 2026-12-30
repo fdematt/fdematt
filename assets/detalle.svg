@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="150" viewBox="0 0 1000 150" role="img" aria-label="Stack: Python, SQL, Jupyter, pandas, scikit-learn, Manim, Git">
+<style>
+  .t { font-family: 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif; } .m { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+  .f { animation: in .7s ease-out both; }
+  .d1 { animation-delay: .15s; } .d2 { animation-delay: .3s; } .d3 { animation-delay: .45s; }
+  .d4 { animation-delay: .6s; } .d5 { animation-delay: .75s; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .bar { transform-box: fill-box; transform-origin: left; animation: grow .9s .4s cubic-bezier(.3,.6,.3,1) both; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; opacity: 1 !important;
+    stroke-dashoffset: 0 !important; transform: none !important; } }
+</style>
+<rect x="0.5" y=".5" width="491.0" height="149" rx="14" fill="#161b22" stroke="#30363d"/>
+<rect x="508.5" y=".5" width="491.0" height="149" rx="14" fill="#161b22" stroke="#30363d"/>
+<text class="t f" x="26" y="38" fill="#8b949e" font-size="12" letter-spacing="1.5">STACK</text>
+<g class="f" style="animation-delay:0.15s"><rect x="26" y="58" width="74" height="32" rx="8" fill="#21262d" stroke="#30363d"/><text class="m" x="63.2" y="79" fill="#ffd43b" font-size="13" font-weight="700" text-anchor="middle">Python</text></g>
+<g class="f" style="animation-delay:0.22s"><rect x="108.4" y="58" width="49" height="32" rx="8" fill="#21262d" stroke="#30363d"/><text class="m" x="133.0" y="79" fill="#f0883e" font-size="13" font-weight="700" text-anchor="middle">SQL</text></g>
+<g class="f" style="animation-delay:0.29s"><rect x="165.60000000000002" y="58" width="83" height="32" rx="8" fill="#21262d" stroke="#30363d"/><text class="m" x="207.0" y="79" fill="#f37626" font-size="13" font-weight="700" text-anchor="middle">Jupyter</text></g>
+<g class="f" style="animation-delay:0.36s"><rect x="256.40000000000003" y="58" width="74" height="32" rx="8" fill="#21262d" stroke="#30363d"/><text class="m" x="293.6" y="79" fill="#a5b4fc" font-size="13" font-weight="700" text-anchor="middle">pandas</text></g>
+<g class="f" style="animation-delay:0.43s"><rect x="338.80000000000007" y="58" width="125" height="32" rx="8" fill="#21262d" stroke="#30363d"/><text class="m" x="401.2" y="79" fill="#79c0ff" font-size="13" font-weight="700" text-anchor="middle">scikit-learn</text></g>
+<g class="f" style="animation-delay:0.50s"><rect x="26" y="100" width="66" height="32" rx="8" fill="#21262d" stroke="#30363d"/><text class="m" x="59.0" y="121" fill="#83c167" font-size="13" font-weight="700" text-anchor="middle">Manim</text></g>
+<g class="f" style="animation-delay:0.57s"><rect x="100.0" y="100" width="49" height="32" rx="8" fill="#21262d" stroke="#30363d"/><text class="m" x="124.6" y="121" fill="#f05133" font-size="13" font-weight="700" text-anchor="middle">Git</text></g>
+<text class="t f" x="534.0" y="38" fill="#8b949e" font-size="12" letter-spacing="1.5">LENGUAJE PRINCIPAL DE MIS REPOS</text>
+<clipPath id="bc"><rect x="534.0" y="58" width="440" height="12" rx="6"/></clipPath><g clip-path="url(#bc)" class="bar">
+<rect x="534.0" y="58" width="293.8" height="12" fill="#3572A5"><title>Python: 2 repos</title></rect>
+<rect x="827.3" y="58" width="147.2" height="12" fill="#DA5B0B"><title>Jupyter Notebook: 1 repos</title></rect>
+</g>
+<g class="f" style="animation-delay:0.60s"><circle cx="540.0" cy="97" r="6" fill="#3572A5"/><text class="t" x="552.0" y="102" fill="#c9d1d9" font-size="14">Python <tspan fill="#8b949e">67%</tspan></text></g>
+<g class="f" style="animation-delay:0.70s"><circle cx="660.0" cy="97" r="6" fill="#DA5B0B"/><text class="t" x="672.0" y="102" fill="#c9d1d9" font-size="14">Jupyter Notebook <tspan fill="#8b949e">33%</tspan></text></g>
+<text class="t" x="534.0" y="134" fill="#8b949e" font-size="11">Actualizado el 30/12/2026</text>
+</svg>

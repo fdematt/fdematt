@@ -1,4 +1,4 @@
-name: Actualizar gráfico de contribuciones
+name: Actualizar dashboard del perfil
 
 on:
   schedule:
@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - scripts/contributions.py
+      - scripts/dashboard.py
       - .github/workflows/contributions.yml
 
 permissions:
@@ -32,11 +33,13 @@ jobs:
         env:
           GH_USERNAME: ${{ github.repository_owner }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/contributions.py
+        run: |
+          python scripts/contributions.py
+          python scripts/dashboard.py
 
       - name: Subir cambios si los hay
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/contributions.svg
-          git diff --cached --quiet || { git commit -m "chore: actualizar gráfico de contribuciones"; git pull --rebase; git push; }
+          git add assets/contributions.svg assets/model-card.svg assets/detalle.svg
+          git diff --cached --quiet || { git commit -m "chore: actualizar dashboard del perfil"; git pull --rebase; git push; }

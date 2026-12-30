@@ -25,11 +25,11 @@ TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
 OUTPUT = Path(os.environ.get("OUTPUT_PATH", "assets/contributions.svg"))
 
 # ---------------------------------------------------------------- estilo ----
-SURFACE = "#191919"
-BORDER = "#2a2a2a"
+SURFACE = "#161b22"
+BORDER = "#30363d"
 INK = "#efefef"          # texto principal
 INK_2 = "#9c9c9c"        # texto secundario
-EMPTY = "#262626"        # día sin contribuciones (se funde con el fondo)
+EMPTY = "#21262d"        # día sin contribuciones (se funde con el fondo)
 # Rampa secuencial azul, validada contra el fondo oscuro (de menos a más)
 LEVELS = {
     "NONE": EMPTY,
